@@ -1,5 +1,6 @@
 Deploying is easy, you can deploy this app to run in your local computer,
-inside a docker container, or into a Raspberry Pi!
+inside a docker container, or into a Raspberry Pi! For now, I can't provide
+a tutorial on how to deploy this app to Raspberry Pi since I don't have one.
 
 ## .NET 5
 
@@ -16,14 +17,16 @@ Visual Studio, you can use **Web Compiler** extension.
 ## Docker
 
 This is the most straightforward way to run Venjix. Note that the `data` folder
-have to be a volume to store database and configuration.
+have to be a volume to store the database and configuration.
 
-1. Clone this repo
-2. `docker build -t venjix:latest`
-3. `docker volume create myvolume`
-4. `docker run --mount source=myvolume,target=/data venjix:latest`
-5. Open the app at http://localhost:5000
+1. `git clone https://github.com/fahminlb33/Venjix.git`
+2. `cd Venjix`
+3. `docker build -t venjix:latest`
+4. `docker volume create myvolume`
+5. `docker run -p 5000:80 --mount source=myvolume,target=/data venjix:latest`
+6. Open the app at http://localhost:5000
 
 ## Raspberry Pi
 
-Will be updated!
+Will be updated! If you have tried it yourself, please let me know by creating
+an issue!
