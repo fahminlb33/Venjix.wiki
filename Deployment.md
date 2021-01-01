@@ -23,7 +23,7 @@ have to be a volume to store the database and configuration.
 2. `cd Venjix`
 3. `docker build -t venjix:latest`
 4. `docker volume create myvolume`
-5. `docker run -p 5000:80 --mount source=myvolume,target=/data venjix:latest`
+5. `docker run --name venjix -p 5000:80 --mount source=myvolume,target=/data venjix:latest`
 6. Open the app at http://localhost:5000
 
 ## Raspberry Pi
