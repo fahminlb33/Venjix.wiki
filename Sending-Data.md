@@ -22,8 +22,9 @@ Every request to Venjix API requires you to send a secret `key`. This key
 must be included on every request you sent to Venjix. You can set this
 secret key from **Settings** menu on admin website.
 
-    This is is required to be defined in your body, even if you didn't
-    save a key in **Settings** menu.
+This key is required to be defined in your body, even if you didn't
+save a key in **Settings** menu, you still have to send an empty
+key when sending a HTTP request.
 
 ## Examples
 
