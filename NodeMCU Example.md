@@ -5,7 +5,22 @@ up Venjix sensors and writing code for the NodeMCU.
 
 ## Setup Venjix Sensors Field
 
+I expect you to already have a working Venjix server running in your
+local network. Login to Venjix system and add three sensors with
+these configuration:
 
+Sensor Name | Display Name
+------------|-------------
+temp        | Temperature
+rhi         | Relative Humidity
+tempidx     | Heat Index
+
+Above configuration will be used to define our sensor data and used
+in Venjix API in the microcontroller code below.
+
+If you don't have an already running Venjix server, then see
+[Deployment](https://github.com/fahminlb33/Venjix/wiki/Deployment)
+page to learn more.
 
 ## Setup NodeMCU
 
@@ -126,8 +141,36 @@ In above code, you'll notice several placeholder value such as:
 `timerDelay` | 5 \* 1000 | Delay between sensor reading and sending data to Venjix (in miliseconds) | 5 \* 1000
 `serverName` | HOSTNAME-HERE & KEY-HERE | Venjix host name and API key | http://localhost:5000/api/data?key=mykey
 
+Also, for the DHT sensor, you need to change two prepeocessor directive:
+
+ #define  | Default Value | Description | Example
+----------|---------------|-------------|--------
+`DHTPIN`  | D2            | DHT22 signal pin, see your board for pin number | D2
+`DHTTYPE` | DHT22         | DHT sensor type  | DHT22
+
 You'll need to change those values according to your Venjix server
 configuration. Otherwise, the data will not get sent to Venjix.
+Upload the code after you finish editing them. As soon as your
+microcontroller reboots, it should send new data to Venjix and displays
+current sensor reading on serial monitor window.
 
-### Screenshots
+### Using Ngrok
 
+If you don't have port forwarding or you have a firewall in your PC,
+you can use Ngrok to forward your local port. First go to Ngrok website
+and register for a new account. Then download the Ngrok binary and
+open up a new terminal window, then execute:
+
+```shell
+ngrok http 5000
+```
+
+You can specify different port if you have Venjix running in another port.
+After that you'll have a unique Ngrok address, use that address as your
+hostname in above microcontroller configuration.
+
+## Screenshots
+
+Venjix running in a local server and forwarded using Ngrok.
+
+![](images/nodemcu-example1.png)
