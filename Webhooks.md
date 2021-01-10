@@ -39,3 +39,18 @@ Body format | `{ "value1": "{{mysensor}}" }` | The message to be sent to IFTTT. 
 
 Save the webhook and go to trigger menu to use this webhook. See [Triggers](https://github.com/fahminlb33/Venjix/wiki/Triggers)
 for more information on how to setup a trigger.
+
+### Create IFTTT Applet
+
+1. Open IFTTT.
+2. Create a new applet.
+3. Search for Webhook.
+4. Type in your event name, then click Continue.
+5. Search for your action, for example Twitter (you might need to
+authenticate your Twitter account).
+6. Select post a tweet.
+7. Add `value1` to tweet body.
+8. Save the applet.
+
+Now, every time the trigger is executed, this webhook will be executed
+and the `value1` will be posted to your Twitter.
