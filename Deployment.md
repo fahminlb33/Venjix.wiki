@@ -2,6 +2,13 @@ Deploying is easy, you can deploy this app to run in your local computer,
 inside a docker container, or into a Raspberry Pi! For now, I can't provide
 a tutorial on how to deploy this app to Raspberry Pi since I don't have one.
 
+Superadmin account:
+
+```plain
+Username: admin
+Password: admin
+```
+
 ## .NET 5
 
 Make sure you have .NET 5 SDK installed to run this app. You will also need a
